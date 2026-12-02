@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jade B. Allen — Cloud Security</title>
+<meta name="description" content="Jade B. Allen — cloud security analyst. AWS IAM, Microsoft security, CMMC controls testing, GenAI red teaming.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, technical, recruiter-friendly — skills visible in the first screen
+   IDEA: a cloud architecture diagram; the person is the system she designs
+   PICTURE: hero SVG of a multi-AZ VPC behind a load balancer with an IAM shield gate
+   COLOUR and TYPE: ice ground, deep ink, one hot pink accent; Space Grotesk + Inter
+   LAYOUT: sticky nav with active state, hero + top skills, interactive skill explorer, filterable projects, timeline, cert badges */
+:root{color-scheme:light dark;
+--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);
+--soft:light-dark(#3c5a66,#9fc3cf);--card:light-dark(#ffffff,#0b3040);
+--line:light-dark(#b9d9e4,#16475a);--pk:#ff2e7e;--pkd:light-dark(#d6135f,#ff5b98);
+--pkbg:light-dark(#ffe3ee,#4a1430);--deep:light-dark(#06222e,#031820);--deepink:#dff1f7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+h3{font-size:19px;font-weight:500}
+.sub{color:var(--soft);margin:0 0 28px;max-width:40em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.alt{background:var(--card)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--card);padding:10px}
+:focus-visible{outline:3px solid var(--pk);outline-offset:3px;border-radius:6px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:0 max(5vw,16px);min-height:62px;flex-wrap:wrap}
+.logo{font:600 18px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
+.logo b{color:var(--pk)}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:999px;color:var(--soft)}
+.links a:hover{color:var(--ink)}
+.links a.on{background:var(--ink);color:var(--bg)}
+.navcta{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px;background:var(--pk);color:#fff}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;background:var(--pk);width:0}
+@media(max-width:760px){nav .wrap{padding-top:8px}.links{order:3;width:100%;margin:0 -12px}}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin-bottom:18px}
+.status i{width:8px;height:8px;border-radius:50%;background:#14b87a;box-shadow:0 0 0 4px #14b87a33}
+.hero h1{font-size:clamp(42px,6.5vw,70px);margin-bottom:10px}
+.role{font:500 clamp(18px,2vw,22px)/1.3 "Space Grotesk",sans-serif;color:var(--pkd);margin:0 0 16px}
+.lede{font-size:17px;max-width:34em;color:var(--soft);margin:0 0 22px}
+.top{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.top button{border:0;padding:8px 14px;min-height:40px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px;transition:transform .15s}
+.top button:hover{transform:translateY(-2px);background:var(--pk);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--pk);border-color:var(--pk);color:#fff}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.art{position:relative;aspect-ratio:1.12;background:var(--deep);border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px #06222e99}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.pulse{animation:pl 2.4s ease-in-out infinite}@keyframes pl{50%{opacity:.25}}
+.flow{stroke-dasharray:6 8;animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-28}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.art{aspect-ratio:1.4}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:clamp(32px,5vw,52px)}
+.stats div{background:var(--card);padding:18px 20px}
+.stats b{display:block;font:600 clamp(26px,3vw,34px)/1 "Space Grotesk",sans-serif;margin-bottom:6px}
+.stats span{font-size:14px;color:var(--soft)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* skill explorer */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:500;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs small{opacity:.7;margin-left:4px}
+.ex{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.ex{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:15px;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--pk)}
+.chip[aria-pressed=true]{background:var(--pk);border-color:var(--pk);color:#fff}
+.chip em{font-style:normal;font-size:12px;font-weight:600;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--card);color:var(--ink);display:inline-grid;place-items:center}
+.chip[aria-pressed=true] em{background:#fff;color:var(--pkd)}
+.ex.solo{grid-template-columns:1fr}
+.panel{position:sticky;top:84px;background:var(--deep);color:var(--deepink);border-radius:18px;padding:24px;min-height:260px}
+.panel h3{font-size:24px;margin-bottom:4px}
+.panel .cat{color:#9fc3cf;font-size:14px;margin:0 0 16px}
+.ev{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ev li{background:#0b3040;border-radius:12px;padding:12px 14px;border-left:3px solid var(--pk)}
+.ev b{display:block;font-size:15px}
+.ev span{font-size:14px;color:#b7d4de}
+.panel .hint{color:#9fc3cf}
+.panel a.jump{display:inline-block;margin-top:16px;color:#fff;font-weight:600}
+.legend{font-size:13px;color:var(--soft);margin-top:14px}
+
+/* projects */
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:20px;min-height:44px}
+.fbar .clear{border:0;background:none;color:var(--pkd);font-weight:600;padding:10px 4px;min-height:44px;text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.proj{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .2s,opacity .2s,border-color .2s}
+.proj:hover{transform:translateY(-3px);border-color:var(--pk)}
+.dim{opacity:.35}
+.hit{border-color:var(--pk);box-shadow:0 0 0 2px var(--pk)}
+.ic{width:52px;height:52px;margin-bottom:16px}
+.proj p{color:var(--soft);margin:10px 0 16px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tags span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--bg)}
+.tags span.m{background:var(--pkbg);color:var(--pkd);font-weight:600}
+.go{font-weight:600;color:var(--pkd);text-decoration:none;padding:6px 0}
+.go:hover{text-decoration:underline}
+
+/* experience */
+.job{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:24px;padding:26px 0;border-top:1px solid var(--line);transition:opacity .2s}
+.job:last-child{border-bottom:1px solid var(--line)}
+.when{font-size:14px;color:var(--soft);white-space:nowrap}
+.org{font-weight:600;margin:4px 0 0}
+.now{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#14b87a22;color:light-dark(#0a7a50,#5fe0ac);margin-top:6px}
+.job ul{margin:10px 0 12px;padding-left:1.1em}.job li{margin:6px 0}.job li::marker{color:var(--pk)}
+.job.hit{box-shadow:none;border-color:var(--line)}
+.job.hit h3{color:var(--pkd)}
+.more{border:0;background:none;color:var(--pkd);font-weight:600;padding:8px 0;min-height:44px}
+@media(max-width:700px){.job{grid-template-columns:1fr;gap:4px}}
+
+/* certs */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.badge{display:flex;gap:14px;align-items:center;padding:16px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.badge svg{flex:none;width:46px;height:46px}
+.badge b{display:block;font-size:15px;line-height:1.3}
+.badge small{color:var(--soft);font-size:13px}
+.badge.ip{border-style:dashed}
+.edu{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;padding:22px;border-radius:16px;background:var(--deep);color:var(--deepink)}
+.edu small{color:#9fc3cf}
+
+/* contact + dialog */
+.contact{background:var(--deep);color:var(--deepink);text-align:center}
+.contact h2{margin-bottom:12px}
+.contact .sub{color:#9fc3cf;margin:0 auto 28px}
+.contact .btns{justify-content:center}
+.contact .btn{border-color:#dff1f7}
+.mail{margin-top:18px;font-size:15px;color:#9fc3cf}
+.mail button{color:#fff;background:none;border:0;border-bottom:1px dashed #9fc3cf;padding:6px 0;min-height:44px}
+footer{background:var(--deep);color:#6f97a5;font-size:13px;text-align:center;padding:0 16px 28px}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 40px 80px -20px #000a}
+dialog::backdrop{background:#06222eb3}
+.dl{padding:26px}
+.dl h3{font-size:24px;margin-bottom:14px}
+.dl dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px 14px;margin:0 0 22px;font-size:15px}
+.dl dt{color:var(--soft)}.dl dd{margin:0}
+.dl .btns{justify-content:flex-end}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;font-size:22px;border-radius:50%}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;transition:transform .25s;z-index:20}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:600px){.dl dl{grid-template-columns:1fr;gap:2px}.dl dd{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Jade<b>.</b>Allen</a>
+  <div class="links" id="links">
+    <a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#certs">Certifications</a><a href="#contact">Contact</a>
+  </div>
+  <button class="navcta" type="button" data-open style="border:0">30-sec summary</button>
+</div><div class="prog" id="prog"></div></nav>
+
+<main id="main">
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <span class="status"><i></i>Open to cloud security, IAM &amp; GRC roles</span>
+    <h1>Jade B. Allen</h1>
+    <p class="role">Cloud Security Analyst · AWS IAM · Compliance &amp; Controls Testing</p>
+    <p class="lede">AWS Certified Solutions Architect who designs least-privilege IAM, tests security controls, and writes clear, evidence-based findings. Currently validating CMMC controls across Microsoft Entra ID, Defender, Intune and Purview; previously red-teamed GenAI systems at Uber.</p>
+    <ul class="top" id="top-skills" aria-label="Top skills — click to see where each was used"></ul>
+    <div class="btns">
+      <a class="btn p" href="https://www.linkedin.com/in/jade-allen-" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4z"/></svg>LinkedIn</a>
+      <a class="btn" href="https://github.com/JadeBAllen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+      <button class="btn" type="button" data-open>Quick summary</button>
+    </div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 560 500">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4459"/><stop offset="1" stop-color="#0a3242"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5b98"/><stop offset="1" stop-color="#d6135f"/></linearGradient>
+        <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#16475a"/></pattern>
+        <g id="srv"><rect width="76" height="54" rx="9" fill="#dff1f7"/><rect y="46" width="76" height="8" rx="4" fill="#9fc3cf"/><rect x="12" y="13" width="40" height="5" rx="2.5" fill="#06222e"/><rect x="12" y="25" width="28" height="5" rx="2.5" fill="#6f97a5"/><circle cx="62" cy="16" r="4" fill="#2ee6a6" class="pulse"/></g>
+      </defs>
+      <rect width="560" height="500" fill="url(#dots)"/>
+      <circle cx="280" cy="52" r="24" fill="#16475a"/><circle cx="280" cy="52" r="14" fill="none" stroke="#dff1f7" stroke-width="2.5"/><path d="M266 52h28M280 38c-7 9-7 19 0 28M280 38c7 9 7 19 0 28" stroke="#dff1f7" stroke-width="2" fill="none"/>
+      <path class="flow" d="M280 78v38" stroke="#ff2e7e" stroke-width="3"/>
+      <path d="M280 116l34 12v24c0 22-15 36-34 44-19-8-34-22-34-44v-24z" fill="url(#g2)"/>
+      <path d="M266 156l10 10 20-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="40" y="214" width="480" height="256" rx="20" fill="url(#g1)" stroke="#2a6a80" stroke-width="2"/>
+      <path class="flow" d="M280 196v38" stroke="#ff2e7e" stroke-width="3"/>
+      <rect x="214" y="234" width="132" height="40" rx="20" fill="#dff1f7"/>
+      <circle cx="238" cy="254" r="8" fill="#ff2e7e"/><rect x="254" y="249" width="74" height="10" rx="5" fill="#06222e"/>
+      <path class="flow" d="M250 274 C 220 300, 160 300, 160 330" stroke="#dff1f7" stroke-width="2.5" fill="none"/>
+      <path class="flow" d="M310 274 C 340 300, 400 300, 400 330" stroke="#dff1f7" stroke-width="2.5" fill="none"/>
+      <rect x="70" y="322" width="180" height="128" rx="14" fill="none" stroke="#6f97a5" stroke-width="2" stroke-dasharray="7 6"/>
+      <rect x="310" y="322" width="180" height="128" rx="14" fill="none" stroke="#6f97a5" stroke-width="2" stroke-dasharray="7 6"/>
+      <use href="#srv" x="88" y="352"/><use href="#srv" x="166" y="372"/>
+      <use href="#srv" x="328" y="352"/><use href="#srv" x="406" y="372"/>
+      <g transform="translate(476 236)"><rect x="0" y="12" width="26" height="22" rx="5" fill="#ff2e7e"/><path d="M5 12V8a8 8 0 0 1 16 0v4" stroke="#ff2e7e" stroke-width="4" fill="none"/></g>
+    </svg>
+  </div>
+</div>
+<div class="wrap stats">
+  <div><b>8</b><span>Industry certifications</span></div>
+  <div><b>40%</b><span>More consistent vuln identification at Uber</span></div>
+  <div><b>6</b><span>Microsoft security tools used in CMMC testing</span></div>
+  <div><b>3</b><span>Hands-on cloud &amp; identity labs</span></div>
+</div>
+</section>
+
+<section class="band alt" id="skills"><div class="wrap">
+  <h2>Skills explorer</h2>
+  <p class="sub">Click a skill to see where I’ve used it, at work or in a lab. The number on each skill counts the roles and projects behind it.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="ex">
+    <div><div class="chips" id="chips"></div><p class="legend">Selecting a skill also highlights the matching projects and roles below.</p></div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="sub">Hands-on labs with code and write-ups on GitHub.</p>
+  <div class="fbar" id="fbar"></div>
+  <div class="grid" id="proj"></div>
+</div></section>
+
+<section class="band alt" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="sub">Controls testing, adversarial AI testing and access management.</p>
+  <div id="jobs"></div>
+</div></section>
+
+<section class="band" id="certs"><div class="wrap">
+  <h2>Certifications</h2>
+  <p class="sub">Eight earned and two in progress.</p>
+  <div class="badges" id="ce"></div>
+  <div class="edu"><h3>B.S. Cybersecurity &amp; Information Assurance</h3><small>Western Governors University · Senior</small></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let’s talk cloud security</h2>
+  <p class="sub">Open to cloud security, IAM and GRC analyst roles. LinkedIn or email is the fastest way to reach me.</p>
+  <div class="btns">
+    <a class="btn p" href="https://www.linkedin.com/in/jade-allen-" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    <a class="btn" href="https://github.com/JadeBAllen" target="_blank" rel="noopener">Browse GitHub</a>
+    <a class="btn" href="mailto:jade.b.allen500945@gmail.com">Email me</a>
+  </div>
+  <div class="mail">jade.b.allen500945@gmail.com · <button id="copy" type="button">Copy email</button></div>
+</div></section>
+</main>
+<footer>© <span id="yr"></span> Jade B. Allen · Cloud Security</footer>
+
+<dialog id="dlg" aria-labelledby="dlgt"><div class="dl">
+  <button class="x" type="button" id="dlx" aria-label="Close">×</button>
+  <h3 id="dlgt">Jade in 30 seconds</h3>
+  <dl>
+    <dt>Target roles</dt><dd>Cloud security analyst, IAM analyst, GRC analyst</dd>
+    <dt>Current</dt><dd>Cybersecurity Intern at Cinteot, testing CMMC controls across Microsoft 365 security tools</dd>
+    <dt>Previous</dt><dd>GenAI Analyst at Uber: red-teamed LLM products and improved vulnerability identification consistency by 40%</dd>
+    <dt>Core stack</dt><dd>AWS IAM, CloudTrail, GuardDuty, Entra ID, Defender, Intune, Purview, Python, Bash</dd>
+    <dt>Frameworks</dt><dd>CMMC, NIST CSF, ISO 27001, zero trust</dd>
+    <dt>Certs</dt><dd>AWS SAA-C03, AWS CCP, Security+, Network+, Data+, Project+, ITIL 4, LPI Linux Essentials</dd>
+    <dt>Education</dt><dd>B.S. Cybersecurity &amp; Information Assurance, WGU (senior)</dd>
+  </dl>
+  <div class="btns">
+    <button class="btn" type="button" id="cpsum">Copy summary</button>
+    <a class="btn p" href="https://www.linkedin.com/in/jade-allen-" target="_blank" rel="noopener">Open LinkedIn</a>
+  </div>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cats={aws:"AWS & cloud",ms:"Identity & Microsoft",code:"Scripting & systems",grc:"GRC & security practice"};
+const skills=[
+ ["IAM & least privilege","aws"],["CloudTrail","aws"],["GuardDuty","aws"],["Security Hub","aws"],["AWS Config","aws"],["KMS","aws"],
+ ["EC2 & Auto Scaling","aws"],["VPC, subnets & NACLs","aws"],["Load balancing (ALB)","aws"],["Organizations & SCPs","aws"],["CloudFormation","aws"],["S3","aws"],
+ ["Entra ID","ms"],["Active Directory","ms"],["RBAC","ms"],["SSO","ms"],["Defender","ms"],["Intune","ms"],["Purview","ms"],["Exchange","ms"],["SharePoint","ms"],
+ ["Python","code"],["Bash","code"],["PowerShell","code"],["SQL","code"],["Linux","code"],["Windows","code"],["Docker","code"],
+ ["CMMC","grc"],["NIST CSF","grc"],["ISO 27001","grc"],["Zero trust","grc"],["Controls testing","grc"],["Log analysis & monitoring","grc"],["Risk & vulnerability assessment","grc"],["GenAI red teaming","grc"],["Security findings & reporting","grc"],["Data protection & compliance","grc"]
+].map(([n,c])=>({n,c}));
+const top=["IAM & least privilege","Entra ID","CMMC","Controls testing","GenAI red teaming","Python","Defender","Load balancing (ALB)"];
+const projs=[
+ {id:"p1",t:"AWS Least-Privilege IAM Lab",u:"https://github.com/JadeBAllen/least_privilege-IAM-lab",i:"key",
+  d:"Replaced a user’s direct admin rights with a group-based JSON policy limited to read-only on one S3 bucket, verified access, and used IAM last-accessed data to justify the removal.",
+  s:["IAM & least privilege","S3","Zero trust","Risk & vulnerability assessment"]},
+ {id:"p2",t:"AWS Highly Available Web App",u:"https://github.com/JadeBAllen/AWS_Projects",i:"az",
+  d:"EC2 web servers in private subnets across two AZs behind an ALB with Auto Scaling. Terminated an instance to prove zero-downtime failover, then traced a failing health check to a subnet misconfiguration and fixed it.",
+  s:["EC2 & Auto Scaling","Load balancing (ALB)","VPC, subnets & NACLs","Linux"]},
+ {id:"p3",t:"Active Directory Identity Lab",u:"https://github.com/JadeBAllen",i:"ad",
+  d:"Built a home-lab Active Directory environment and automated user and group provisioning with role-based access control.",
+  s:["Active Directory","RBAC","PowerShell","Windows"]}
+];
+const jobs=[
+ {id:"j1",t:"Cybersecurity Intern",o:"Cinteot · Remote",w:"Oct 2026 – Present",now:1,b:[
+  "Test CMMC control objectives against policies, SOPs, and technical configurations across Microsoft Entra ID, Defender, Intune, Exchange, Purview, and SharePoint.",
+  "Run daily log reviews in Entra ID, Defender, and Intune to surface anomalies and vulnerabilities.",
+  "Assess Entra ID access settings against documented requirements, recording gaps and evidence for remediation."],
+  s:["CMMC","Controls testing","Entra ID","Defender","Intune","Exchange","Purview","SharePoint","Log analysis & monitoring","Security findings & reporting","IAM & least privilege","NIST CSF"]},
+ {id:"j2",t:"GenAI Analyst",o:"Uber Technologies · Remote",w:"Jul 2025 – Oct 2026",b:[
+  "Performed authorized adversarial testing of GenAI systems: prompt injection, encoding attacks, jailbreaks, and unsafe model behaviors.",
+  "Triaged and documented security findings, assessed risk, and escalated issues, improving vulnerability identification consistency by 40%.",
+  "Built Python and Bash scripts and AI-assisted workflows to run structured test cases across multiple LLM products.",
+  "Delivered risk assessments that shaped remediation priorities, AI security roadmaps, and launch decisions."],
+  s:["GenAI red teaming","Python","Bash","Risk & vulnerability assessment","Security findings & reporting"]},
+ {id:"j3",t:"Educational Funding Specialist",o:"Southern Careers Institute · Austin, TX",w:"Dec 2024 – Present",now:1,b:[
+  "Resolve user account and access issues while safeguarding confidential student and financial data.",
+  "Audit sensitive data for compliance and remediate discrepancies through root-cause analysis."],
+  s:["Data protection & compliance","IAM & least privilege"]}
+];
+const certs=[
+ ["AWS Solutions Architect – Associate","SAA-C03","#ff9900"],["AWS Cloud Practitioner","AWS","#ff9900"],
+ ["CompTIA Security+","CompTIA","#c8202f"],["CompTIA Network+","CompTIA","#c8202f"],["CompTIA Data+","CompTIA","#c8202f"],["CompTIA Project+","CompTIA","#c8202f"],
+ ["ITIL 4 Foundation","PeopleCert","#5a4fcf"],["LPI Linux Essentials","Linux Professional Institute","#2a8a5a"],
+ ["CompTIA CySA+","In progress","#c8202f",1],["AWS Security – Specialty","In progress","#ff9900",1]
+];
+const icons={
+ key:'<svg class="ic" viewBox="0 0 52 52"><rect width="52" height="52" rx="14" fill="#ff2e7e"/><circle cx="20" cy="26" r="8" fill="none" stroke="#fff" stroke-width="4"/><path d="M28 26h14M37 26v6M42 26v5" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
+ az:'<svg class="ic" viewBox="0 0 52 52"><rect width="52" height="52" rx="14" fill="#06222e"/><rect x="9" y="22" width="14" height="18" rx="3" fill="#dff1f7"/><rect x="29" y="22" width="14" height="18" rx="3" fill="#dff1f7"/><rect x="17" y="10" width="18" height="7" rx="3.5" fill="#ff2e7e"/><path d="M22 17l-6 5M30 17l6 5" stroke="#dff1f7" stroke-width="2.5"/></svg>',
+ ad:'<svg class="ic" viewBox="0 0 52 52"><rect width="52" height="52" rx="14" fill="#0b5d73"/><circle cx="26" cy="18" r="6" fill="#dff1f7"/><circle cx="14" cy="36" r="5" fill="#dff1f7"/><circle cx="38" cy="36" r="5" fill="#dff1f7"/><path d="M26 24v6M26 30H14v1M26 30h12v1" stroke="#ff2e7e" stroke-width="2.5" fill="none"/></svg>'
+};
+// evidence: roles + projects per skill
+const where=n=>[...jobs.filter(j=>j.s.includes(n)).map(j=>({k:"Role",t:j.t+" · "+j.o.split(" · ")[0],id:j.id,d:j.b.find(b=>b.toLowerCase().includes(n.split(/[ &(,]/)[0].toLowerCase()))||j.b[0]})),
+  ...projs.filter(p=>p.s.includes(n)).map(p=>({k:"Project",t:p.t,id:p.id,d:p.d}))];
+let tab="all",sel=null;
+
+$('top-skills').innerHTML=top.map(n=>`<li><button type="button" data-s="${esc(n)}">${esc(n)}</button></li>`).join('');
+const tabList=[["all","All",skills.length],...Object.entries(cats).map(([k,v])=>[k,v,skills.filter(s=>s.c===k).length])];
+$('tabs').innerHTML=tabList.map(([k,v,c])=>`<button type="button" role="tab" data-t="${k}" aria-selected="${k===tab}">${esc(v)}<small>${c}</small></button>`).join('');
+
+function renderChips(){
+  $('chips').innerHTML=skills.filter(s=>tab==="all"||s.c===tab).map(s=>{const c=where(s.n).length;
+    return `<button type="button" class="chip" data-s="${esc(s.n)}" aria-pressed="${sel===s.n}">${esc(s.n)}${c?`<em>${c}</em>`:''}</button>`}).join('');
+}
+function renderPanel(){
+  const p=$('panel');
+  const ex=document.querySelector('.ex');ex.classList.toggle('solo',!sel);p.hidden=!sel;
+  if(!sel){p.innerHTML='';return}
+  const s=skills.find(x=>x.n===sel),ev=where(sel);
+  p.innerHTML=`<h3>${esc(sel)}</h3><p class="cat">${esc(cats[s.c])}</p>`+(ev.length?`<ul class="ev">${ev.map(e=>`<li><b>${esc(e.k)}: ${esc(e.t)}</b><span>${esc(e.d)}</span></li>`).join('')}</ul><a class="jump" href="#${ev[0].k==="Project"?"projects":"experience"}">See it below ↓</a>`
+   :`<p class="hint">Part of my toolkit from coursework and certification prep (AWS SAA-C03, Security+), not yet tied to a role or lab listed here.</p>`);
+}
+function renderProjects(){
+  $('fbar').innerHTML=sel?`<span>Showing matches for <b>${esc(sel)}</b></span><button type="button" class="clear" data-clear>Clear filter</button>`:`<span class="sub" style="margin:0">Tip: pick a skill above to filter these.</span>`;
+  $('proj').innerHTML=projs.map(p=>{const m=sel&&p.s.includes(sel);
+    return `<article class="proj${sel?(m?' hit':' dim'):''}" id="${p.id}">${icons[p.i]}<h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="tags">${p.s.map(x=>`<span class="${x===sel?'m':''}">${esc(x)}</span>`).join('')}</div><a class="go" href="${esc(p.u)}" target="_blank" rel="noopener">View on GitHub →</a></article>`}).join('');
+}
+const open=new Set();
+function renderJobs(){
+  $('jobs').innerHTML=jobs.map(j=>{const m=sel&&j.s.includes(sel),full=open.has(j.id)||j.b.length<=2;
+    return `<div class="job${sel?(m?' hit':' dim'):''}" id="${j.id}"><div><div class="when">${esc(j.w)}</div><p class="org">${esc(j.o)}</p>${j.now?'<span class="now">Current</span>':''}</div><div><h3>${esc(j.t)}</h3><ul>${(full?j.b:j.b.slice(0,2)).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${j.b.length>2?`<button type="button" class="more" data-more="${j.id}" aria-expanded="${full}">${full?'Show less':'Show '+(j.b.length-2)+' more'}</button>`:''}<div class="tags">${j.s.map(x=>`<span class="${x===sel?'m':''}">${esc(x)}</span>`).join('')}</div></div></div>`}).join('');
+}
+function all(){renderChips();renderPanel();renderProjects();renderJobs()}
+$('ce').innerHTML=certs.map(([n,s,c,ip])=>`<div class="badge${ip?' ip':''}"><svg viewBox="0 0 46 46"><path d="M23 2l18 8v12c0 11-8 19-18 22C13 41 5 33 5 22V10z" fill="${ip?'none':c}" stroke="${c}" stroke-width="2.5"/>${ip?`<circle cx="23" cy="23" r="7" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="4 3"/>`:'<path d="M15 23l6 6 10-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}</svg><div><b>${esc(n)}</b><small>${esc(s)}</small></div></div>`).join('');
+
+function pick(n,scroll){sel=(sel===n&&!scroll)?null:n;const s=skills.find(x=>x.n===n);if(sel&&tab!=="all"&&s.c!==tab){tab=s.c;syncTabs()}all();
+  if(scroll)$('skills').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function syncTabs(){document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab))}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.t){tab=t.dataset.t;syncTabs();renderChips()}
+  else if(t.closest('#top-skills'))pick(t.dataset.s,true);
+  else if(t.classList.contains('chip'))pick(t.dataset.s,false);
+  else if(t.hasAttribute('data-clear')){sel=null;all()}
+  else if(t.dataset.more){open.has(t.dataset.more)?open.delete(t.dataset.more):open.add(t.dataset.more);renderJobs()}
+  else if(t.hasAttribute('data-open')){try{$('dlg').showModal()}catch(_){$('dlg').setAttribute('open','')}}
+});
+$('dlx').addEventListener('click',()=>$('dlg').close());
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)};
+const copy=async(txt,ok)=>{try{await navigator.clipboard.writeText(txt);toast(ok)}catch(_){toast('Copy not allowed here — select the text instead')}};
+$('copy').addEventListener('click',()=>copy('jade.b.allen500945@gmail.com','Email copied'));
+$('cpsum').addEventListener('click',()=>{const r=[...$('dlg').querySelectorAll('dt')].map(d=>d.textContent+': '+d.nextElementSibling.textContent);
+  copy('Jade B. Allen — Cloud Security Analyst\n'+r.join('\n')+'\nLinkedIn: https://www.linkedin.com/in/jade-allen-\nGitHub: https://github.com/JadeBAllen','Summary copied')});
+// active nav + progress
+const navA=[...document.querySelectorAll('#links a')];
+const so=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting)navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+navA.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)so.observe(s)});
+const onScroll=()=>{const h=document.documentElement;$('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'};
+addEventListener('scroll',onScroll,{passive:true});
+$('yr').textContent=new Date().getFullYear();
+all();
+}
+</script>
+</body>
+</html>
